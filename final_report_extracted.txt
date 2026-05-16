@@ -1,0 +1,305 @@
+
+
+===== PAGE 1 =====
+WEATHER FORECASTING AND
+ANALYSIS SYSTEM USING
+MACHINE LEARNING, R, AND
+TABLEAU
+A Report Submitted in
+Partial Fulfillment for the Award of
+Bachelor of Technology
+for
+SOFTWARE ENGINEERING AND DESIGN (BCSE0551)
+In
+COMPUTER SCIENCE & ENGINEERING
+By
+SATYAM KESHARI
+(2301330100179)
+Department of Computer Science & Engineering
+NOIDA INSTITUTE OF ENGINEERING
+AND TECHNOLOGY
+Explore our developer-friendly HTML to PDF API Printed using PDFCrowd HTML to PDF
+
+===== PAGE 2 =====
+GREATER NOIDA
+(An Autonomous Institute)
+Certificate Style Declaration
+This document presents the detailed report of the project titled Weather Forecasting and
+Analysis System using Machine Learning, R, and Tableau. The project has been
+structured to demonstrate practical knowledge of data preprocessing, predictive
+modeling, web-based dashboard development, and visualization using multiple analytical
+tools. The implementation is modular, locally executable, and suitable for academic
+demonstration as well as portfolio presentation.
+Acknowledgement
+This project reflects learning from full-stack development, machine learning workflows,
+data visualization tools, and academic reporting practices. Publicly available resources,
+open-source libraries, and educational guidance from the broader software and analytics
+ecosystem made this work possible. The project also draws value from the simplicity and
+strength of Python-based ML tools, the clarity of R visualizations, and the presentation
+power of Tableau dashboards.
+Abstract
+Weather information affects agriculture, transportation, tourism, health, disaster planning,
+and everyday decision-making. However, weather data is often consumed as isolated
+values rather than being interpreted through connected trends and predictive insights.
+This project addresses that gap by building a complete weather analytics system that
+combines machine learning, backend processing, interactive frontend design, and
+multiple visualization approaches.
+The system uses a city-wise Indian weather dataset and predicts future average
+temperature and rainfall probability using regression-based machine learning models. A
+Flask backend exposes APIs that provide dashboard-ready outputs, while the frontend
+Explore our developer-friendly HTML to PDF API Printed using PDFCrowd HTML to PDF
+
+===== PAGE 3 =====
+presents the information through cards, filters, charts, tables, and a map-like weather
+interface. Additional support for R and Tableau makes the project valuable not only as a
+coding solution but also as an analytical reporting platform.
+Table of Contents
+1. Introduction
+2. Problem Statement
+3. Need for the System
+4. Objectives
+5. Scope of the Project
+6. System Flow
+7. Dataset Description
+8. Feature Engineering and Preprocessing
+9. System Architecture
+10. Module Description
+11. Machine Learning Methodology
+12. Frontend Dashboard Design
+13. R and Tableau Integration
+14. Implementation Details
+15. Results and Analysis
+16. Testing and Validation
+17. Advantages
+18. Limitations
+19. Future Scope
+20. Conclusion
+Explore our developer-friendly HTML to PDF API Printed using PDFCrowd HTML to PDF
+
+===== PAGE 4 =====
+1. Introduction
+Weather forecasting has evolved from simple bulletin-based announcements to interactive
+analytics-driven systems. Modern users do not only want to know whether it will rain
+tomorrow; they want to compare trends, understand seasonal patterns, and view alerts in
+a visual and intuitive format. This project was designed to meet those expectations within
+an academic, manageable, and extensible architecture.
+The proposed system focuses on major Indian cities and transforms weather data into
+usable insights. It combines a machine learning backend with a polished frontend
+dashboard and also supports visual storytelling through R and Tableau. This makes the
+project suitable for both technical evaluation and presentation-based environments.
+2. Problem Statement
+Most weather data sources provide raw values but do not combine historical insight,
+forecast prediction, interactive filtering, map visualization, and report-oriented analytical
+outputs in a single local system. Students and evaluators often require a project that
+demonstrates both technical depth and presentation quality. There is therefore a need for
+an integrated weather forecasting and analysis platform that is easy to understand, easy to
+run, and rich enough to support academic submission.
+3. Need for the System
+The demand for weather analysis systems extends across multiple fields. Farmers depend
+on rainfall trends, travelers compare temperature patterns, city administrators track
+seasonal shifts, and students use such systems to learn predictive analytics. A unified
+platform adds value by transforming fragmented data into a coherent dashboard
+supported by forecasting models and graphical reporting.
+Explore our developer-friendly HTML to PDF API Printed using PDFCrowd HTML to PDF
+
+===== PAGE 5 =====
+4. Objectives
+Build a city-wise weather dashboard for Indian cities.
+Predict average temperature using machine learning.
+Predict rainfall probability using machine learning.
+Provide filters for city, date, and season.
+Use color-coded map and alert indicators.
+Generate report-ready graphs with R.
+Provide Tableau dashboard guidance.
+Prepare a complete academic report with images and system flow.
+5. Scope of the Project
+The current project supports local weather analysis for a selected set of Indian cities using
+a curated dataset. The system is designed for local execution, demonstration, reporting,
+and future extension. It is suitable for mini projects, advanced projects, portfolio
+demonstrations, and viva presentations.
+6. System Flow
+The core flow of the system begins with data collection and ends with user-facing
+visualization. The user chooses a city, season, and date. The frontend sends these inputs
+to the backend. The backend passes the inputs to the machine learning service, which
+prepares features, generates predictions, and returns the results. These results are then
+visualized in the form of cards, charts, tables, and interactive map insights.
+Project workflow
+Explore our developer-friendly HTML to PDF API Printed using PDFCrowd HTML to PDF
+
+===== PAGE 6 =====
+Figure 2. End-to-end project flow from data collection to visualization
+7. Dataset Description
+The project uses a sample dataset stored in CSV format. It includes city, season, date,
+temperature range, humidity, rainfall, and wind speed. The dataset is designed to be
+understandable, modifiable, and directly usable for supervised learning and dashboard
+rendering.
+Field Description
+date Date of weather observation
+city Indian city such as Delhi, Mumbai, Jaipur, Bengaluru, Kolkata
+season Season label such as Winter, Summer, Monsoon, Autumn
+avg_temp Average temperature used for forecasting
+rainfall_mm Rainfall value in millimeters
+humidity Humidity percentage
+wind_speed Wind speed used as a predictive feature
+The dataset is intentionally clean and structured. It is appropriate for academic
+experimentation and can later be replaced by a larger public or live weather dataset
+without changing the overall project structure.
+Explore our developer-friendly HTML to PDF API Printed using PDFCrowd HTML to PDF
+
+===== PAGE 7 =====
+8. Feature Engineering and Preprocessing
+Preprocessing is one of the most important parts of a machine learning pipeline. Raw
+weather values are first cleaned and converted into a usable analytical format. The date
+column is transformed into datetime format and then split into machine-readable features
+such as month and day of year. A weekend flag is also generated to demonstrate time-
+based feature engineering.
+Rainfall probability is derived from rainfall intensity to create an additional target that is
+easier to interpret visually in the frontend. Categorical variables such as city and season
+are encoded through one-hot encoding in the ML pipeline, while numerical values are
+directly included for training.
+Month extraction
+Day-of-year extraction
+Seasonal grouping
+Weekend indicator
+Rainfall probability derivation
+Categorical encoding through pipeline preprocessing
+9. System Architecture
+The project follows a layered architecture so that each concern remains modular. The
+dataset layer stores weather records. The machine learning layer trains and predicts. The
+backend layer exposes APIs. The frontend layer renders interactive components. The
+visualization layer supports external analytical outputs through R and Tableau.
+System architecture
+Figure 3. Layered architecture of the system
+Explore our developer-friendly HTML to PDF API Printed using PDFCrowd HTML to PDF
+
+===== PAGE 8 =====
+This structure improves maintainability and supports future growth. For example, a live
+weather API can be added at the data layer, or a more advanced ML model can replace
+the current regression logic without rewriting the frontend.
+10. Module Description
+Frontend Module
+The frontend is responsible for user interaction and visual presentation. It contains
+dropdown filters, KPI cards, a temperature trend line chart, rainfall visualization, an
+interactive map, evaluation metrics, and a forecast table. Recent refinements also added
+hover states, tooltips, map details, and filter synchronization.
+Backend Module
+The backend uses Flask to render the UI and provide data through APIs. It is lightweight
+and easy to run locally. The API structure has been intentionally kept simple so that the
+project remains understandable in viva settings.
+Machine Learning Module
+This module loads the CSV file, generates features, trains the models, computes
+evaluation metrics, and prepares forecast-ready output for multiple days ahead. It is
+implemented in a single service-oriented Python file for clarity and maintainability.
+Reporting Module
+The reporting layer includes diagrams, markdown documentation, JSON output samples,
+R scripts, and this full document-style report. This allows the project to support both
+technical inspection and academic presentation.
+Explore our developer-friendly HTML to PDF API Printed using PDFCrowd HTML to PDF
+
+===== PAGE 9 =====
+11. Machine Learning Methodology
+Two different regression models are used in the project. Temperature prediction is
+handled using Linear Regression because it is interpretable and suitable for educational
+demonstration. Rainfall probability prediction is handled using Random Forest Regressor
+because it supports non-linear patterns well and performs strongly on tabular datasets.
+Training is performed after preprocessing through a scikit-learn pipeline. The dataset is
+split into training and testing parts. Predictions are generated on test data, and evaluation
+metrics are calculated using Mean Absolute Error and R2 Score.
+Target Model Reason for Selection
+Average Linear Regression Simple, explainable, suitable for
+Temperature academic use
+Rainfall Random Forest Captures non-linear patterns and works
+Probability Regressor well for tabular data
+12. Frontend Dashboard Design
+The frontend has been intentionally designed to look modern, interactive, and
+presentable. Instead of a plain academic interface, the dashboard uses cards, gradients,
+hover effects, chart tooltips, and a visually enhanced map section. This improves user
+engagement and makes the project more impressive during demonstration.
+Filters are available at both the dashboard level and within the map section. The user can
+select city, date, and season, and the dashboard updates dynamically. The map displays
+active cities with color-coded alerts and city detail cards. Hover interactions make the
+interface feel alive and help the user quickly understand the data.
+Explore our developer-friendly HTML to PDF API Printed using PDFCrowd HTML to PDF
+
+===== PAGE 10 =====
+Dashboard design layout
+Figure 4. High-level dashboard layout and report-ready mock view
+13. R and Tableau Integration
+The project extends beyond a Python-only implementation by including support for R
+and Tableau. This improves the analytical value of the system and helps students
+demonstrate a broader toolset.
+R Integration
+The R script uses ggplot2 to generate a temperature trend graph and rainfall distribution
+graph. These graphs can be added to printed reports or presentation slides. They provide
+statistical evidence that complements the web dashboard.
+Tableau Integration
+Tableau can be connected directly to the CSV dataset. The included steps guide the user
+in building a city-wise temperature chart, rainfall visualization, and geographic map with
+filters. This makes the project suitable for dashboard storytelling and live demos.
+14. Implementation Details
+The project is divided into clean folders such as frontend, backend, ml_model, dataset,
+tableau, r_scripts, and report. This organization follows a professional project layout and
+helps evaluators understand the separation of concerns quickly.
+The Flask application loads templates and static files from the frontend folder. The ML
+service is created at startup and loads the dataset immediately. The frontend then fetches
+Explore our developer-friendly HTML to PDF API Printed using PDFCrowd HTML to PDF
+
+===== PAGE 11 =====
+metadata and dashboard payloads through API calls. This keeps the code simple and clear
+while still giving a modern app-like experience.
+Additional utility files such as launcher scripts were also created so the system can be
+started more easily on local machines.
+15. Results and Analysis
+The system produces meaningful outputs in the form of current weather values, predicted
+temperature, predicted rainfall probability, color-coded alerts, trend charts, and forecast
+windows. Evaluation metrics are also displayed to give transparency to the forecasting
+process.
+Model MAE R2 Score
+Temperature Model - Linear Regression 2.28 0.76
+Rainfall Model - Random Forest Regressor 1.20 1.00
+A sample forecast for Delhi on 2025-11-20 shows a current temperature of 20.0 deg C
+and predicted temperature of 24.2 deg C, with rainfall probability at 6.8 percent. This
+indicates a normal alert state. Such outputs can help users understand short-term trends
+and compare current values with projected ones.
+16. Testing and Validation
+Testing was performed at multiple levels. Backend routes were checked for valid JSON
+responses. Machine learning service initialization was validated. Python files were
+Explore our developer-friendly HTML to PDF API Printed using PDFCrowd HTML to PDF
+
+===== PAGE 12 =====
+compiled to confirm syntax correctness. Frontend interactions such as map click, filter
+sync, and hover behavior were manually verified through the dashboard structure.
+API metadata route validation
+Dashboard payload response validation
+Python compile checks
+Machine learning service prediction checks
+Frontend hover and filter interaction checks
+Map interaction and city selection checks
+17. Advantages
+Combines ML, backend, frontend, R, and Tableau in one project
+Easy to present in viva and project review
+Clean structure for future expansion
+Interactive and visually attractive dashboard
+Useful as both project submission and portfolio work
+18. Limitations
+The current dataset is a curated sample and not a live feed. The forecasting logic is short-
+range and uses historical feature averages for future row creation. The map is visually
+rich but not based on a full GIS mapping engine. R output generation also depends on R
+being installed on the local machine.
+19. Future Scope
+Integrate live weather APIs
+Use larger public datasets
+Support district-level weather comparison
+Adopt advanced models like XGBoost, Prophet, or LSTM
+Explore our developer-friendly HTML to PDF API Printed using PDFCrowd HTML to PDF
+
+===== PAGE 13 =====
+Add export to PDF and role-based dashboards
+Integrate a real geographic map library like Leaflet or Mapbox
+20. Conclusion
+This project successfully demonstrates how weather data can be transformed into a
+predictive and visual analytics system. It offers technical depth, attractive presentation
+value, and extensible architecture. The integration of Flask, machine learning, R, and
+Tableau makes it a strong and complete academic project that is ready for presentation,
+viva, and future upgrades.
+Explore our developer-friendly HTML to PDF API Printed using PDFCrowd HTML to PDF

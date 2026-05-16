@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Weather Forecasting & Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      crossorigin=""
+    />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo">WF</div>
+          <div class="brand-text">
+            <div class="title">Weather Forecasting & Analysis</div>
+            <div class="subtitle">ML · Flask · R · Tableau</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="btnRefresh" class="btn ghost" type="button">Refresh</button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel">
+          <div class="panel-header">
+            <div class="panel-title">Filters</div>
+            <div class="panel-hint">Pick city, season, date</div>
+          </div>
+          <div class="filters">
+            <label class="field">
+              <span>City</span>
+              <select id="citySelect"></select>
+            </label>
+            <label class="field">
+              <span>Season</span>
+              <select id="seasonSelect"></select>
+            </label>
+            <label class="field">
+              <span>Date</span>
+              <input id="dateInput" type="date" />
+            </label>
+            <label class="field">
+              <span>Forecast days</span>
+              <select id="daysSelect">
+                <option value="5">5</option>
+                <option value="7" selected>7</option>
+                <option value="10">10</option>
+                <option value="14">14</option>
+              </select>
+            </label>
+            <button id="btnApply" class="btn primary" type="button">Apply</button>
+          </div>
+
+          <div class="panel-header mt">
+            <div class="panel-title">Model Metrics</div>
+            <div class="panel-hint">MAE and R² (test split)</div>
+          </div>
+          <div class="metrics-grid">
+            <div class="metric">
+              <div class="metric-label">Temperature (Linear Regression)</div>
+              <div class="metric-value" id="mTemp">—</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Rainfall Probability (Random Forest)</div>
+              <div class="metric-value" id="mRain">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="content">
+          <div class="kpi-grid">
+            <div class="kpi card">
+              <div class="kpi-label">Current Avg Temp</div>
+              <div class="kpi-value" id="kCurrentTemp">—</div>
+              <div class="kpi-sub" id="kCurrentDate">—</div>
+            </div>
+            <div class="kpi card">
+              <div class="kpi-label">Next-day Predicted Temp</div>
+              <div class="kpi-value" id="kPredTemp">—</div>
+              <div class="kpi-sub">Based on ML regression</div>
+            </div>
+            <div class="kpi card">
+              <div class="kpi-label">Next-day Rain Probability</div>
+              <div class="kpi-value" id="kPredRain">—</div>
+              <div class="kpi-sub">Random Forest prediction</div>
+            </div>
+            <div class="kpi card" id="alertCard">
+              <div class="kpi-label">Alert</div>
+              <div class="kpi-value" id="kAlert">—</div>
+              <div class="kpi-sub">Normal / Warning / Danger</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Forecast Trend</div>
+                <div class="card-subtitle">Temperature & rainfall probability</div>
+              </div>
+              <div class="chart-wrap">
+                <svg id="trendChart" viewBox="0 0 900 280" preserveAspectRatio="none"></svg>
+              </div>
+              <div class="legend">
+                <span class="dot temp"></span><span>Predicted avg temp</span>
+                <span class="sp"></span>
+                <span class="dot rain"></span><span>Predicted rain probability</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Map-like City Panel</div>
+                <div class="card-subtitle">Interactive map (click marker to switch city)</div>
+              </div>
+              <div class="map-search">
+                <label class="map-search-field">
+                  <span>Search city</span>
+                  <input id="mapCitySearch" type="text" placeholder="Type e.g. Delhi, Mumbai..." list="cityList" />
+                  <datalist id="cityList"></datalist>
+                </label>
+                <button id="btnMapSearch" class="btn" type="button">Go</button>
+              </div>
+              <div class="map-shell">
+                <div id="leafletMap" class="leaflet-map"></div>
+                <div id="cityMap" class="city-map"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Forecast Table</div>
+              <div class="card-subtitle">Multi-day window</div>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Predicted Avg Temp (°C)</th>
+                    <th>Predicted Rain Probability (%)</th>
+                  </tr>
+                </thead>
+                <tbody id="forecastTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div>Locally runnable demo · Dataset: city-wise Indian weather CSV</div>
+        <div class="footer-links">
+          <span>R: `r_scripts/weather_plots.R`</span>
+          <span>Tableau: `tableau/README.md`</span>
+        </div>
+      </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  </body>
+</html>
